@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer Boxe Gratis – Timer per Round e Allenamento a Intervalli | BoxeTimer</title>
+<meta name="description" content="Timer per boxe e allenamento a intervalli gratis, direttamente dal browser. Crea round di lavoro e riposo, installalo con un tocco e leggilo da lontano.">
+<link rel="canonical" href="https://nicods96.github.io/BoxeTimer/it/">
+<link rel="alternate" hreflang="en" href="https://nicods96.github.io/BoxeTimer/">
+<link rel="alternate" hreflang="it" href="https://nicods96.github.io/BoxeTimer/it/">
+<link rel="alternate" hreflang="x-default" href="https://nicods96.github.io/BoxeTimer/">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BoxeTimer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoxeTimer">
+<meta property="og:title" content="Timer Boxe Gratis – Timer per Round e Allenamento a Intervalli | BoxeTimer">
+<meta property="og:description" content="Timer per boxe e allenamento a intervalli gratis, direttamente dal browser. Crea round di lavoro e riposo, installalo con un tocco e leggilo da lontano.">
+<meta property="og:url" content="https://nicods96.github.io/BoxeTimer/it/">
+<meta property="og:image" content="https://nicods96.github.io/BoxeTimer/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "BoxeTimer", "alternateName": "Timer per round di boxe", "url": "https://nicods96.github.io/BoxeTimer/it/", "description": "Timer per boxe e allenamento a intervalli gratis, direttamente dal browser. Crea round di lavoro e riposo, installalo con un tocco e leggilo da lontano.", "applicationCategory": "HealthApplication", "applicationSubCategory": "Sports timer", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "Requires a modern web browser", "inLanguage": ["en", "it"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://nicods96.github.io/BoxeTimer/og-image.png", "screenshot": "https://nicods96.github.io/BoxeTimer/og-image.png", "author": {"@type": "Person", "name": "Nicola Di Santo", "url": "https://github.com/nicoDs96"}, "featureList": ["Colori che vedi da 5 metri", "Round fatti di più blocchi", "Preciso al millisecondo", "La musica continua", "Campana, battuta e conto alla rovescia", "Le sessioni restano sul tuo telefono"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BoxeTimer è gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. È gratuito, senza pubblicità, senza account e senza acquisti in-app. Il codice è open source su GitHub."}}, {"@type": "Question", "name": "Come si installa?", "acceptedAnswer": {"@type": "Answer", "text": "Su Android e su Chrome o Edge da computer, tocca “Installa l'app”. Su iPhone e iPad apri la pagina in Safari, tocca Condividi e poi “Aggiungi alla schermata Home”. Puoi anche usarlo nel browser senza installarlo."}}, {"@type": "Question", "name": "Funziona offline?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Dopo la prima visita l'app resta sul dispositivo e funziona anche senza connessione."}}, {"@type": "Question", "name": "Posso ascoltare Spotify mentre lo uso?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Di default la campana suona sopra la musica. Nelle impostazioni puoi scegliere di abbassare o mettere in pausa la musica per un paio di secondi mentre suona; il risultato dipende dal telefono e dall'app di musica."}}, {"@type": "Question", "name": "Lo schermo si spegne durante l'allenamento?", "acceptedAnswer": {"@type": "Answer", "text": "No. L'app tiene lo schermo acceso durante la sessione. Tienila in primo piano: se blocchi il telefono il browser sospende i suoni, ma il tempo resta corretto quando torni."}}, {"@type": "Question", "name": "Dove vengono salvate le sessioni?", "acceptedAnswer": {"@type": "Answer", "text": "Solo sul tuo dispositivo, nella memoria locale del browser. Niente viene inviato a un server. Usa Esporta per fare un backup o passarle a un altro dispositivo."}}]}]</script>
+<style>/* VOICE gym-floor, loud and confident · IDEA a round timer seen from across the room · PICTURE two phones, red work / green rest · COLOUR near-black, ring red, rest green · TYPE heavy system sans, tabular digits */
+:root{--bg:#111;--ink:#f4f4f4;--mute:#a3a3a3;--card:#1c1c1c;--red:#e53935;--green:#2e9d4f;--yel:#f2b705}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px)}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:.01em}
+.brand img{border-radius:7px}
+.lang{color:var(--mute);text-decoration:none;padding:10px 4px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(40px,6vw,88px)}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04;margin:0 0 18px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 28px;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#d6d6d6;margin:0 0 28px;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta.center{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;font-family:inherit;font-weight:800;font-size:17px;line-height:1;text-decoration:none;cursor:pointer;border:0}
+.btn.main{background:var(--red);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #3a3a3a}
+.btn.alt:hover{box-shadow:inset 0 0 0 2px #777}
+.btn:focus-visible,.pre:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.trust{color:var(--mute);font-size:14px;margin:18px 0 0}
+.phones{position:relative;height:clamp(380px,44vw,540px)}
+.ph{position:absolute;width:58%;aspect-ratio:9/18.5;border-radius:34px;border:8px solid #050505;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px #333;display:flex;flex-direction:column;color:#fff;overflow:hidden}
+.ph.work{background:var(--red);left:0;top:0;transform:rotate(-4deg);z-index:2}
+.ph.rest{background:var(--green);right:0;bottom:0;transform:rotate(5deg)}
+.ph .hud{display:flex;justify-content:space-between;padding:22px 16px 0;font-weight:800;font-size:clamp(12px,1.4vw,16px)}
+.ph .lbl{margin-top:auto;text-align:center;font-weight:900;font-size:clamp(18px,2.6vw,30px);letter-spacing:.03em}
+.ph .clk{text-align:center;font-weight:900;font-size:clamp(54px,8.4vw,100px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ph .nx{text-align:center;opacity:.75;font-weight:700;font-size:clamp(11px,1.3vw,14px);margin-bottom:auto}
+.ph .bar{height:8px;background:rgba(0,0,0,.25);margin-bottom:34px}
+.ph .bar i{display:block;height:100%;background:rgba(255,255,255,.85)}
+.band{padding-block:clamp(44px,6vw,84px)}
+.band.dark{background:#0a0a0a}
+.narrow{max-width:820px}
+.sub{color:var(--mute);margin:-16px 0 24px}
+.body{color:#d6d6d6;margin:0}
+.feats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px}
+.feats p,.steps p,.pre p{color:var(--mute);margin:0;font-size:16px}
+.dot{display:block;width:34px;height:34px;border-radius:50%;background:var(--d);margin-bottom:14px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#111;font-size:22px;font-weight:900;margin-bottom:14px}
+.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pre{position:relative;display:block;background:var(--card);border-radius:18px;padding:20px 60px 20px 20px;text-decoration:none;transition:background .15s}
+.pre:hover{background:#262626}
+.pre span{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:13px;padding-left:2px}
+.faq details{border-bottom:1px solid #2a2a2a}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--mute)}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:#cfcfcf;margin:0 0 20px}
+.final{background:var(--red);text-align:center;padding-block:clamp(48px,7vw,96px)}
+.final h2{margin-bottom:24px}
+.btn.main.inv{background:#fff;color:#111}
+.btn.alt.inv{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.foot{color:var(--mute);font-size:14px;padding-block:28px 40px}
+dialog{background:#1c1c1c;color:var(--ink);border:0;border-radius:20px;padding:26px;max-width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog ol{padding-left:22px;margin:10px 0 22px;color:#d6d6d6}
+dialog li{margin:8px 0}
+dialog .btn{flex:1}
+@media(max-width:860px){.feats,.pres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr}
+  .phones{height:min(400px,110vw);max-width:340px;width:88%;margin:8px auto 0}
+  .ph{width:60%}
+  .feats,.steps,.pres{grid-template-columns:1fr}
+  .cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="../"><img src="../icon.svg" alt="" width="28" height="28">BoxeTimer</a>
+  <a class="lang" href="../" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="copy">
+    <h1>Il timer per la boxe che leggi da un capo all&#x27;altro della palestra</h1>
+    <p class="lead">Imposti i round, appoggi il telefono sulla mensola e ti alleni. Lo schermo diventa tutto rosso quando lavori e verde quando riposi, con cifre enormi che vedi anche dal sacco. Gratis, senza registrazione, funziona offline.</p>
+    <div class="cta">
+      <button class="btn main" data-install data-installed-label="Già installata? Aprila">Installa l&#x27;app</button>
+      <a class="btn alt" href="../app/?lang=it">Usalo subito nel browser</a>
+    </div>
+    <p class="trust">Gratis · Senza account · Senza pubblicità · Offline · Open source</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="ph work"><div class="hud"><span>2/5</span><span>12:40</span></div><div class="lbl">SACCO</div><div class="clk">1:47</div><div class="nx">poi Corda 1:00</div><div class="bar"><i style="width:11%"></i></div></div>
+    <div class="ph rest"><div class="hud"><span>2/5</span><span>10:12</span></div><div class="lbl">RIPOSO</div><div class="clk">0:18</div><div class="nx">poi Sacco 2:00</div><div class="bar"><i style="width:40%"></i></div></div>
+  </div>
+</section>
+<section class="band wrap"><h2>Fatto per allenarsi, non per fissare il telefono</h2><ul class="feats"><li><span class="dot" style="--d:#e53935"></span><h3>Colori che vedi da 5 metri</h3><p>Rosso per il lavoro, verde per il riposo, giallo per prepararsi. Capisci a che punto sei senza leggere niente.</p></li><li><span class="dot" style="--d:#2e9d4f"></span><h3>Round fatti di più blocchi</h3><p>Concatena quanti blocchi vuoi: 2 min sacco, 1 min corda, 30 s riposo, ripeti 5 volte. Scegli il colore di ogni blocco.</p></li><li><span class="dot" style="--d:#f2b705"></span><h3>Preciso al millisecondo</h3><p>Il tempo è calcolato sull&#x27;orologio di sistema e la campana è programmata sull&#x27;orologio audio: il timer non accumula ritardo, neanche nelle sessioni lunghe.</p></li><li><span class="dot" style="--d:#1e63d6"></span><h3>La musica continua</h3><p>La campana suona sopra Spotify o Apple Music. Puoi anche far abbassare o mettere in pausa la musica per un attimo mentre suona.</p></li><li><span class="dot" style="--d:#f4511e"></span><h3>Campana, battuta e conto alla rovescia</h3><p>Campana da ring all&#x27;inizio di ogni round, battuta di legno a 10 secondi dalla fine e bip 3-2-1.</p></li><li><span class="dot" style="--d:#7b3fd1"></span><h3>Le sessioni restano sul tuo telefono</h3><p>Tutto è salvato sul dispositivo, senza server e senza account. Esporta, importa o condividi una sessione con un link.</p></li></ul></section>
+<section class="band dark"><div class="wrap"><h2>Pronto in tre tocchi</h2><ol class="steps"><li><b>1</b><h3>Installa o apri</h3><p>Tocca il pulsante qui sopra. Su Android e computer si installa come un&#x27;app; su iPhone aggiungila alla schermata Home.</p></li><li><b>2</b><h3>Crea una sessione</h3><p>Scegli il numero di round e aggiungi blocchi di lavoro e riposo. Oppure parti da un modello qui sotto.</p></li><li><b>3</b><h3>Premi play e allenati</h3><p>Lo schermo resta acceso e cambia colore a ogni blocco. Tocca ovunque per mettere in pausa.</p></li></ol></div></section>
+<section class="band wrap" id="presets"><h2>Allenamenti pronti</h2><p class="sub">Aprine uno per caricarlo subito nell&#x27;app.</p><div class="pres"><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiQm94ZSAxMsOXMyIsInJvdW5kcyI6MTIsInByZXAiOjEwLCJza2lwTGFzdFJlc3QiOnRydWUsImJsb2NrcyI6W3sibmFtZSI6IlJvdW5kIiwic2VjIjoxODAsImtpbmQiOiJ3b3JrIiwiY29sb3IiOiIjZTUzOTM1In0seyJuYW1lIjoiUmlwb3NvIiwic2VjIjo2MCwia2luZCI6InJlc3QiLCJjb2xvciI6IiMyZTlkNGYifV19"><h3>Boxe · round da 3 min</h3><p>12 round da 3:00 con 1:00 di riposo, il formato professionistico.</p><span aria-hidden="true">▶</span></a><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiRGlsZXR0YW50aSAzw5czIiwicm91bmRzIjozLCJwcmVwIjoxMCwic2tpcExhc3RSZXN0Ijp0cnVlLCJibG9ja3MiOlt7Im5hbWUiOiJSb3VuZCIsInNlYyI6MTgwLCJraW5kIjoid29yayIsImNvbG9yIjoiI2U1MzkzNSJ9LHsibmFtZSI6IlJpcG9zbyIsInNlYyI6NjAsImtpbmQiOiJyZXN0IiwiY29sb3IiOiIjMmU5ZDRmIn1dfQ=="><h3>Boxe dilettanti · 3×3</h3><p>3 round da 3:00 con 1:00 di riposo.</p><span aria-hidden="true">▶</span></a><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiU2FjY28gKyBjb3JkYSIsInJvdW5kcyI6NSwicHJlcCI6MTAsInNraXBMYXN0UmVzdCI6dHJ1ZSwiYmxvY2tzIjpbeyJuYW1lIjoiU2FjY28iLCJzZWMiOjEyMCwia2luZCI6IndvcmsiLCJjb2xvciI6IiNlNTM5MzUifSx7Im5hbWUiOiJDb3JkYSIsInNlYyI6NjAsImtpbmQiOiJ3b3JrIiwiY29sb3IiOiIjMWU2M2Q2In0seyJuYW1lIjoiUmlwb3NvIiwic2VjIjozMCwia2luZCI6InJlc3QiLCJjb2xvciI6IiMyZTlkNGYifV19"><h3>Circuito sacco + corda</h3><p>5 round: 2:00 sacco, 1:00 corda, 0:30 riposo.</p><span aria-hidden="true">▶</span></a><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiTU1BIDXDlzUiLCJyb3VuZHMiOjUsInByZXAiOjEwLCJza2lwTGFzdFJlc3QiOnRydWUsImJsb2NrcyI6W3sibmFtZSI6IlJvdW5kIiwic2VjIjozMDAsImtpbmQiOiJ3b3JrIiwiY29sb3IiOiIjZTUzOTM1In0seyJuYW1lIjoiUmlwb3NvIiwic2VjIjo2MCwia2luZCI6InJlc3QiLCJjb2xvciI6IiMyZTlkNGYifV19"><h3>MMA · round da 5 min</h3><p>5 round da 5:00 con 1:00 di riposo.</p><span aria-hidden="true">▶</span></a><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiVGFiYXRhIiwicm91bmRzIjo4LCJwcmVwIjoxMCwic2tpcExhc3RSZXN0Ijp0cnVlLCJibG9ja3MiOlt7Im5hbWUiOiJMYXZvcm8iLCJzZWMiOjIwLCJraW5kIjoid29yayIsImNvbG9yIjoiI2Y0NTExZSJ9LHsibmFtZSI6IlJpcG9zbyIsInNlYyI6MTAsImtpbmQiOiJyZXN0IiwiY29sb3IiOiIjMmU5ZDRmIn1dfQ=="><h3>Tabata 20/10</h3><p>8 round da 20 s al massimo e 10 s di riposo.</p><span aria-hidden="true">▶</span></a><a class="pre" href="../app/?lang=it#s=eyJuYW1lIjoiSElJVCA0MC8yMCIsInJvdW5kcyI6MTAsInByZXAiOjEwLCJza2lwTGFzdFJlc3QiOnRydWUsImJsb2NrcyI6W3sibmFtZSI6Ikxhdm9ybyIsInNlYyI6NDAsImtpbmQiOiJ3b3JrIiwiY29sb3IiOiIjZjQ1MTFlIn0seyJuYW1lIjoiUmlwb3NvIiwic2VjIjoyMCwia2luZCI6InJlc3QiLCJjb2xvciI6IiMyZTlkNGYifV19"><h3>HIIT 40/20</h3><p>10 round da 40 s di lavoro e 20 s di riposo.</p><span aria-hidden="true">▶</span></a></div></section>
+<section class="band wrap narrow"><h2>Per chi è</h2><p class="body">BoxeTimer è un timer per i round di boxe, kickboxing, Muay Thai e MMA, e un timer a intervalli per HIIT, Tabata, circuit training, allenamenti funzionali, salto della corda e palestra in casa. Usalo con il telefono a terra, un tablet al muro o un portatile vicino al ring.</p></section>
+<section class="band wrap narrow"><h2>Domande frequenti</h2><div class="faq"><details><summary>BoxeTimer è gratis?</summary><p>Sì. È gratuito, senza pubblicità, senza account e senza acquisti in-app. Il codice è open source su GitHub.</p></details><details><summary>Come si installa?</summary><p>Su Android e su Chrome o Edge da computer, tocca “Installa l&#x27;app”. Su iPhone e iPad apri la pagina in Safari, tocca Condividi e poi “Aggiungi alla schermata Home”. Puoi anche usarlo nel browser senza installarlo.</p></details><details><summary>Funziona offline?</summary><p>Sì. Dopo la prima visita l&#x27;app resta sul dispositivo e funziona anche senza connessione.</p></details><details><summary>Posso ascoltare Spotify mentre lo uso?</summary><p>Sì. Di default la campana suona sopra la musica. Nelle impostazioni puoi scegliere di abbassare o mettere in pausa la musica per un paio di secondi mentre suona; il risultato dipende dal telefono e dall&#x27;app di musica.</p></details><details><summary>Lo schermo si spegne durante l&#x27;allenamento?</summary><p>No. L&#x27;app tiene lo schermo acceso durante la sessione. Tienila in primo piano: se blocchi il telefono il browser sospende i suoni, ma il tempo resta corretto quando torni.</p></details><details><summary>Dove vengono salvate le sessioni?</summary><p>Solo sul tuo dispositivo, nella memoria locale del browser. Niente viene inviato a un server. Usa Esporta per fare un backup o passarle a un altro dispositivo.</p></details></div></section>
+<section class="final"><div class="wrap"><h2>Il prossimo round inizia adesso</h2>
+  <div class="cta center"><button class="btn main inv" data-install data-installed-label="Già installata? Aprila">Installa l&#x27;app</button><a class="btn alt inv" href="../app/?lang=it">Usalo subito nel browser</a></div></div></section>
+</main>
+<footer class="wrap foot">Creato da Nicola Di Santo. Open source su <a href="https://github.com/nicoDs96/BoxeTimer">GitHub</a> · <a href="../" hreflang="en">English</a></footer>
+<dialog id="howto"><h3 data-ios>Installa su iPhone o iPad</h3><ol data-ios><li>Apri questa pagina in <b>Safari</b>.</li><li>Tocca il pulsante <b>Condividi</b>.</li><li>Scegli <b>Aggiungi alla schermata Home</b>.</li></ol><h3 data-gen>Installa l&#x27;app</h3><ol data-gen><li>Apri il menu del browser (⋮ o ⋯).</li><li>Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li><li>Se non lo trovi, usalo nel browser: funziona allo stesso modo.</li></ol>
+  <div class="cta"><a class="btn main" href="../app/?lang=it">Usalo subito nel browser</a><button class="btn alt" data-close>Chiudi</button></div></dialog>
+<script>window.APP_URL="../app/?lang=it";{
+  let deferred = null;
+  const btns = document.querySelectorAll("[data-install]");
+  const dlg = document.getElementById("howto");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (standalone) btns.forEach(b => b.textContent = b.dataset.installedLabel);
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  addEventListener("appinstalled", () => { deferred = null; location.href = window.APP_URL; });
+  btns.forEach(b => b.addEventListener("click", async () => {
+    if (standalone) { location.href = window.APP_URL; return; }
+    if (deferred) {
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice; deferred = null;
+      if (outcome === "accepted") return;
+    }
+    dlg.querySelectorAll("[data-ios]").forEach(x => x.hidden = !ios);
+    dlg.querySelectorAll("[data-gen]").forEach(x => x.hidden = ios);
+    if (dlg.showModal) dlg.showModal(); else location.href = window.APP_URL;
+  }));
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const base = document.querySelector('link[rel="manifest"]').href.replace(/manifest\.webmanifest$/, "");
+    navigator.serviceWorker.register(base + "sw.js").catch(() => {});
+  }
+}
+</script>
+</body>
+</html>

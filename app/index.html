@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BoxeTimer">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<title>BoxeTimer</title>
+<meta name="description" content="Free boxing round timer and interval timer. Build sessions of work and rest blocks, see huge colour-coded digits from across the gym.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nicods96.github.io/BoxeTimer/">
+<style>
+:root{
+  --bg:#111; --panel:#1c1c1c; --line:#2c2c2c; --fg:#f2f2f2; --mute:#8a8a8a;
+  --work:#e53935; --rest:#2e9d4f; --prep:#f2b705;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+
+/* ---------- LIST / EDIT ---------- */
+.screen{min-height:100%;padding:calc(16px + var(--safe-t)) 16px calc(24px + var(--safe-b));max-width:640px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:8px}
+h1{font-size:22px;margin:0;letter-spacing:.02em;font-weight:800}
+.iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--panel);font-size:20px}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.card .info{flex:1;min-width:0}
+.card .name{font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .meta{color:var(--mute);font-size:14px;margin-top:4px}
+.strip{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:10px;gap:2px}
+.strip i{display:block;height:100%}
+.play{width:56px;height:56px;border-radius:50%;background:var(--work);display:grid;place-items:center;flex:none}
+.play svg{width:24px;height:24px;margin-left:3px}
+.ghost{color:var(--mute);font-size:14px;padding:8px}
+.primary{width:100%;padding:16px;border-radius:14px;background:var(--fg);color:#111;font-weight:800;font-size:17px}
+.secondary{width:100%;padding:14px;border-radius:14px;background:var(--panel);font-weight:600}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+
+label.f{display:block;color:var(--mute);font-size:13px;margin:16px 0 6px}
+input.t{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;outline:none}
+input.t:focus{border-color:#555}
+.stepper{display:flex;align-items:center;background:var(--panel);border-radius:12px;overflow:hidden;width:max-content}
+.stepper button{width:48px;height:48px;font-size:22px}
+.stepper span{min-width:56px;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.row2{display:flex;gap:16px;flex-wrap:wrap}
+.block{background:var(--panel);border-radius:14px;padding:12px;margin-bottom:10px;border-left:6px solid var(--c)}
+.block .top{display:flex;gap:8px;align-items:center}
+.block input.name{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 2px;font-size:17px;font-weight:600;outline:none}
+.block .dur{width:84px;text-align:center;background:#111;border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
+.block .bottom{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.kind{display:flex;background:#111;border-radius:10px;overflow:hidden}
+.kind button{padding:7px 12px;font-size:14px;color:var(--mute)}
+.kind button.on{background:var(--fg);color:#111;font-weight:700}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
+.sw.on{border-color:var(--fg)}
+.sp{flex:1}
+.mini{width:34px;height:34px;border-radius:9px;background:#111;font-size:15px;color:var(--mute)}
+.adds{display:flex;gap:10px;margin:6px 0 4px}
+.adds button{flex:1;padding:12px;border-radius:12px;border:1px dashed #444;color:var(--mute)}
+.total{color:var(--mute);margin:18px 0;text-align:center}
+.total b{color:var(--fg)}
+.check{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);gap:12px}
+.check small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tg{appearance:none;width:50px;height:30px;border-radius:15px;background:#3a3a3a;position:relative;flex:none;transition:.15s}
+.tg:checked{background:var(--rest)}
+.tg::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s}
+.tg:checked::after{left:23px}
+.seg{display:flex;background:var(--panel);border-radius:12px;overflow:hidden;margin-top:4px}
+.seg button{flex:1;padding:12px 6px;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--fg);color:#111;font-weight:700}
+.note{color:var(--mute);font-size:13px;line-height:1.45;margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--fg)}
+
+/* ---------- RUN ---------- */
+#run{position:fixed;inset:0;background:var(--c,#000);transition:background-color .25s;display:flex;flex-direction:column;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden;color:#fff}
+#run .hud{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(14px + var(--safe-t)) 20px 0;
+  font-weight:800;font-size:clamp(22px,6vmin,56px);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+#run .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+#lbl{font-weight:900;text-transform:uppercase;font-size:clamp(28px,11vmin,120px);line-height:1;letter-spacing:.03em;text-align:center;padding:0 12px}
+#clock{font-weight:900;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.03em;
+  font-size:min(38vw,52vh);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Roboto,sans-serif}
+#clock.long{font-size:min(28vw,40vh)}
+#next{font-weight:700;opacity:.75;font-size:clamp(16px,5vmin,44px);margin-top:1vmin}
+#bar{height:clamp(8px,1.6vmin,16px);background:rgba(0,0,0,.25)}
+#bar i{display:block;height:100%;background:rgba(255,255,255,.85);width:0}
+#run .ctl{display:flex;justify-content:center;gap:clamp(14px,5vw,40px);padding:14px 0 calc(14px + var(--safe-b));background:rgba(0,0,0,.18)}
+#run .ctl button{width:clamp(52px,12vmin,76px);height:clamp(52px,12vmin,76px);border-radius:50%;background:rgba(0,0,0,.28);display:grid;place-items:center}
+#run .ctl button svg{width:45%;height:45%;fill:#fff}
+#run .ctl #bStop.arm{background:#fff}
+#run .ctl #bStop.arm svg{fill:#000}
+#run.warn{animation:pulse 1s steps(2,jump-none) infinite}
+@keyframes pulse{50%{filter:brightness(1.35) saturate(1.1)}}
+#run.paused{--c:#3a3a3a!important}
+#run.paused #clock{opacity:.55}
+#pauseTag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:none}
+#hint{position:absolute;left:0;right:0;bottom:calc(110px + var(--safe-b));text-align:center;font-weight:700;opacity:0;transition:opacity .2s;font-size:15px}
+#hint.on{opacity:.9}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%);background:#f2f2f2;color:#111;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (orientation:landscape){
+  #clock{font-size:min(30vw,58vh)}
+  #clock.long{font-size:min(23vw,58vh)}
+  #run .ctl{position:absolute;right:0;top:0;bottom:0;flex-direction:column;padding:0 calc(14px + env(safe-area-inset-right,0px)) 0 14px;background:none}
+  #run .hud{padding-right:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LISTA ================= -->
+<section id="list" class="screen">
+  <header>
+    <h1>BoxeTimer</h1>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn" id="bSettings" data-i18n-aria="settings" aria-label="Settings">⚙︎</button>
+    </div>
+  </header>
+  <div id="cards"></div>
+  <button class="primary" id="bNew" data-i18n="newBtn">+ New session</button>
+  <div style="display:flex;gap:10px;margin-top:10px">
+    <button class="secondary" id="bExport" data-i18n="export">Export</button>
+    <button class="secondary" id="bImport" data-i18n="import">Import</button>
+  </div>
+  <input type="file" id="fileIn" accept="application/json,.json" class="hidden">
+</section>
+
+<!-- ================= EDITOR ================= -->
+<section id="edit" class="screen hidden">
+  <header>
+    <button class="iconbtn" id="bBack" data-i18n-aria="back" aria-label="Back">‹</button>
+    <h1 id="editTitle">Sessione</h1>
+    <button class="iconbtn" id="bDelete" data-i18n-aria="delete" aria-label="Delete">🗑</button>
+  </header>
+  <label class="f" data-i18n="name">Name</label>
+  <input class="t" id="eName" maxlength="40" data-i18n-ph="namePh" placeholder="E.g. Boxing 5 rounds">
+  <div class="row2">
+    <div><label class="f" data-i18n="rounds">Rounds</label>
+      <div class="stepper"><button data-step="rounds:-1">−</button><span id="eRounds">5</span><button data-step="rounds:1">+</button></div></div>
+    <div><label class="f" data-i18n="prep">Get ready</label>
+      <div class="stepper"><button data-step="prep:-5">−</button><span id="ePrep">10s</span><button data-step="prep:5">+</button></div></div>
+  </div>
+  <label class="f" data-i18n="blocksLbl">Blocks in each round (min:sec)</label>
+  <div id="blocks"></div>
+  <div class="adds">
+    <button id="bAddWork" data-i18n="addWork">+ Work</button>
+    <button id="bAddRest" data-i18n="addRest">+ Rest</button>
+  </div>
+  <div class="check">
+    <div><span data-i18n="skip">Skip last rest</span><small data-i18n="skipD">End right after the last work block</small></div>
+    <input type="checkbox" class="tg" id="eSkip">
+  </div>
+  <div class="total" id="eTotal"></div>
+  <button class="primary" id="bSaveStart" data-i18n="saveStart">Save and start</button>
+  <button class="secondary" id="bSave" style="margin-top:10px" data-i18n="save">Save</button>
+  <button class="ghost" id="bShare" style="width:100%;margin-top:6px" data-i18n="share">Copy share link</button>
+</section>
+
+<!-- ================= IMPOSTAZIONI ================= -->
+<section id="settings" class="screen hidden">
+  <header>
+    <button class="iconbtn" id="bBack2" data-i18n-aria="back" aria-label="Back">‹</button>
+    <h1 data-i18n="settings">Settings</h1>
+    <span style="width:44px"></span>
+  </header>
+  <label class="f" data-i18n="lang">Language</label>
+  <div class="seg" id="sLang"><button data-v="en">English</button><button data-v="it">Italiano</button></div>
+  <label class="f" data-i18n="musicLbl">Background music (Spotify etc.) when the buzzer sounds</label>
+  <div class="seg" id="sMode">
+    <button data-v="mix" data-i18n="mix">Overlay</button>
+    <button data-v="duck" data-i18n="duck">Lower</button>
+    <button data-v="pause" data-i18n="pauseM">Pause</button>
+  </div>
+  <p class="note" id="modeNote"></p>
+  <label class="f" data-i18n="vol">Buzzer volume</label>
+  <input type="range" id="sVol" min="0.2" max="1" step="0.05">
+  <div class="check"><div><span data-i18n="warn">10-second warning</span><small data-i18n="warnD">Wood clap 10s before the end of work</small></div><input type="checkbox" class="tg" id="sWarn"></div>
+  <div class="check"><div><span data-i18n="count">3-2-1 countdown</span><small data-i18n="countD">Beeps in the last 3 seconds of each block</small></div><input type="checkbox" class="tg" id="sCount"></div>
+  <div class="check"><div><span data-i18n="vib">Vibration</span><small data-i18n="vibD">On block changes (Android only)</small></div><input type="checkbox" class="tg" id="sVib"></div>
+  <div class="check"><div><span data-i18n="full">Full screen</span><small data-i18n="fullD">When the session starts (Android)</small></div><input type="checkbox" class="tg" id="sFull"></div>
+  <button class="secondary" id="bTest" style="margin-top:20px" data-i18n="test">▶ Test sounds</button>
+  <p class="note" data-i18n="aboutNote"></p>
+</section>
+
+<!-- ================= RUN ================= -->
+<section id="run" class="hidden">
+  <div class="hud"><span id="rRound">1/5</span><span id="rTotal">00:00</span></div>
+  <div class="center">
+    <div id="lbl"></div>
+    <div id="clock">0:10</div>
+    <div id="next"></div>
+  </div>
+  <div id="pauseTag"></div>
+  <div id="hint"></div>
+  <div id="bar"><i></i></div>
+  <div class="ctl">
+    <button id="bPrev" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="bPause" aria-label="Pausa"><svg viewBox="0 0 24 24" id="icPause"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+    <button id="bNext" aria-label="Avanti"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button id="bStop" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+  </div>
+</section>
+
+<div id="toast"></div>
+<script>
+"use strict";
+/* =====================================================================
+   COSTANTI E STORAGE
+   ===================================================================== */
+const WORK_COLORS = ["#e53935","#f4511e","#d81b60","#1e63d6","#7b3fd1"];
+const REST_COLORS = ["#2e9d4f","#00897b"];
+const PREP_COLOR  = "#e0a800";
+const DONE_COLOR  = "#2a2a2a";
+const I18N = {
+ en: { settings:"Settings", newBtn:"+ New session", export:"Export", import:"Import", back:"Back", delete:"Delete",
+  name:"Name", namePh:"E.g. Boxing 5 rounds", rounds:"Rounds", prep:"Get ready", blocksLbl:"Blocks in each round (min:sec)",
+  addWork:"+ Work", addRest:"+ Rest", skip:"Skip last rest", skipD:"End right after the last work block",
+  saveStart:"Save and start", save:"Save", share:"Copy share link", lang:"Language",
+  musicLbl:"Background music (Spotify etc.) when the buzzer sounds", mix:"Overlay", duck:"Lower", pauseM:"Pause",
+  vol:"Buzzer volume", warn:"10-second warning", warnD:"Wood clap 10s before the end of work",
+  count:"3-2-1 countdown", countD:"Beeps in the last 3 seconds of each block", vib:"Vibration", vibD:"On block changes (Android only)",
+  full:"Full screen", fullD:"When the session starts (Android)", test:"▶ Test sounds",
+  aboutNote:"The timer never counts ticks: elapsed time comes from the system clock and sounds are scheduled ahead on the audio clock, so it never drifts. The screen stays on during a session; keep the app in the foreground.",
+  work:"Work", rest:"Rest", ready:"Get ready", then:"next", last:"last", end:"DONE", tapBack:"tap to go back", paused:"PAUSED",
+  roundsN:"rounds", empty:"No sessions yet. Create one.", edit:"Edit", newT:"New session", untitled:"Untitled", session:"Session",
+  per:(a,n,t)=>`Round of <b>${a}</b> × ${n} · Total <b>${t}</b>`, stopAgain:"Tap again to stop", delAgain:"Tap 🗑 again to delete",
+  copied:"Link copied", copyFail:"Could not copy the link", exported:"File downloaded and JSON copied to clipboard", downloaded:"File downloaded",
+  imported:"Sessions imported", badFile:"Invalid file", importedOne:n=>`Session "${n}" imported`,
+  defA:"Bag + rope", bag:"Bag", rope:"Rope", defB:"Classic rounds 3×1", round:"Round", start:"Start",
+  modes:{ mix:"The buzzer plays over your music, which keeps going. Millisecond timing (scheduled on the audio clock). Recommended.",
+   duck:"Music gets quieter while the buzzer sounds (~2s), then returns to normal. On iPhone needs iOS 17+; on Android it depends on the music app.",
+   pause:"Music pauses during the buzzer and resumes right after. Behaviour depends on the OS and music app: give it a try." } },
+ it: { settings:"Impostazioni", newBtn:"+ Nuova sessione", export:"Esporta", import:"Importa", back:"Indietro", delete:"Elimina",
+  name:"Nome", namePh:"Es. Boxe 5 round", rounds:"Serie", prep:"Preparazione", blocksLbl:"Blocchi di ogni serie (min:sec)",
+  addWork:"+ Lavoro", addRest:"+ Riposo", skip:"Salta l'ultimo riposo", skipD:"Finisce subito dopo l'ultimo lavoro",
+  saveStart:"Salva e avvia", save:"Salva", share:"Copia link di condivisione", lang:"Lingua",
+  musicLbl:"Musica in sottofondo (Spotify ecc.) quando suona il buzzer", mix:"Sovrapponi", duck:"Abbassa", pauseM:"Interrompi",
+  vol:"Volume buzzer", warn:"Avviso 10 secondi", warnD:"Battuta di legno a 10s dalla fine del lavoro",
+  count:"Conto alla rovescia 3-2-1", countD:"Bip negli ultimi 3 secondi di ogni blocco", vib:"Vibrazione", vibD:"Ai cambi di blocco (solo Android)",
+  full:"Schermo intero", fullD:"All'avvio della sessione (Android)", test:"▶ Prova i suoni",
+  aboutNote:"Il timer non usa contatori a intervalli: il tempo è calcolato sull'orologio di sistema e i suoni sono programmati in anticipo sull'orologio audio, quindi non accumula ritardo. Lo schermo resta acceso durante la sessione; tieni l'app in primo piano.",
+  work:"Lavoro", rest:"Riposo", ready:"Pronti", then:"poi", last:"ultimo", end:"FINE", tapBack:"tocca per tornare", paused:"PAUSA",
+  roundsN:"serie", empty:"Nessuna sessione. Creane una.", edit:"Modifica", newT:"Nuova sessione", untitled:"Senza nome", session:"Sessione",
+  per:(a,n,t)=>`Serie da <b>${a}</b> × ${n} · Totale <b>${t}</b>`, stopAgain:"Tocca di nuovo per terminare", delAgain:"Tocca di nuovo 🗑 per eliminare",
+  copied:"Link copiato", copyFail:"Impossibile copiare il link", exported:"File scaricato e JSON copiato negli appunti", downloaded:"File scaricato",
+  imported:"Sessioni importate", badFile:"File non valido", importedOne:n=>`Sessione "${n}" importata`,
+  defA:"Sacco + corda", bag:"Sacco", rope:"Corda", defB:"Round classici 3×1", round:"Round", start:"Avvia",
+  modes:{ mix:"Il buzzer suona sopra la musica, che continua. Timing al millisecondo (programmato sull'orologio audio). Consigliata.",
+   duck:"La musica si abbassa mentre suona il buzzer (~2s) e poi torna normale. Su iPhone richiede iOS 17+; su Android dipende dall'app di musica.",
+   pause:"La musica va in pausa durante il buzzer e riparte subito dopo. Il comportamento dipende da sistema e app di musica: provalo." } }
+};
+let LANG = "en";
+const T = k => I18N[LANG][k] ?? I18N.en[k];
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", T(e.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = T(e.dataset.i18nPh));
+}
+const LS_S = "boxetimer.sessions.v2", LS_P = "boxetimer.settings.v2";
+
+const $ = s => document.querySelector(s);
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2200); }
+/* conferma a doppio tocco (alert/confirm sono bloccati in alcuni contesti) */
+function armed(btn, msg){ if (btn._arm && Date.now()-btn._arm < 3000) { btn._arm=0; return true; } btn._arm=Date.now(); toast(msg); return false; }
+const uid = () => Math.random().toString(36).slice(2,10);
+const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s/60), r = s%60; return m + ":" + String(r).padStart(2,"0"); };
+const fmtLong = s => { s = Math.max(0, Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), r=s%60;
+  return (h? h+":"+String(m).padStart(2,"0") : String(m).padStart(2,"0")) + ":" + String(r).padStart(2,"0"); };
+function parseDur(str){
+  str = String(str).trim().replace(",",".").replace(/[^\d:.]/g,"");
+  if (!str) return null;
+  if (str.includes(":")) { const [m,s] = str.split(":"); return (parseInt(m||0)*60) + (parseInt(s||0)); }
+  const n = parseFloat(str); return isNaN(n) ? null : Math.round(n);   // numero secco = secondi
+}
+
+function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+const DEFAULT_SESSIONS = () => [
+  { id: uid(), name: T("defA"), rounds: 5, prep: 10, skipLastRest: true, blocks: [
+    { name: T("bag"), sec: 120, kind: "work", color: WORK_COLORS[0] },
+    { name: T("rope"), sec: 60,  kind: "work", color: WORK_COLORS[3] },
+    { name: T("rest"), sec: 30, kind: "rest", color: REST_COLORS[0] } ] },
+  { id: uid(), name: T("defB"), rounds: 6, prep: 10, skipLastRest: true, blocks: [
+    { name: T("round"), sec: 180, kind: "work", color: WORK_COLORS[0] },
+    { name: T("rest"), sec: 60, kind: "rest", color: REST_COLORS[0] } ] },
+];
+let sessions;
+let settings = Object.assign({ mode:"mix", vol:0.9, warn:true, count:true, vib:true, full:true }, load(LS_P, {}));
+{ const q = new URLSearchParams(location.search).get("lang");
+  if (q === "it" || q === "en") { settings.lang = q; save(LS_P, settings); }
+  LANG = settings.lang || ((navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en"); }
+sessions = load(LS_S, null) || DEFAULT_SESSIONS();
+const persist = () => save(LS_S, sessions);
+const persistSettings = () => save(LS_P, settings);
+
+/* =====================================================================
+   TIMELINE: sessione -> segmenti piatti con istanti assoluti
+   ===================================================================== */
+function buildTimeline(s){
+  const segs = []; let t = 0;
+  const push = (o) => { segs.push(Object.assign({ start: t, end: t + o.sec }, o)); t += o.sec; };
+  if (s.prep > 0) push({ name: T("ready"), sec: s.prep, kind: "prep", color: PREP_COLOR, round: 0 });
+  for (let r = 1; r <= s.rounds; r++) {
+    s.blocks.forEach((b, i) => {
+      if (b.sec <= 0) return;
+      const lastOfAll = r === s.rounds && i === s.blocks.length - 1;
+      if (lastOfAll && s.skipLastRest && b.kind === "rest") return;
+      push({ name: b.name || T(b.kind), sec: b.sec, kind: b.kind, color: b.color, round: r });
+    });
+  }
+  // rimuove eventuali riposi finali consecutivi se richiesto
+  while (s.skipLastRest && segs.length && segs[segs.length-1].kind === "rest") { t -= segs.pop().sec; }
+  return { segs, total: t };
+}
+function sessionTotal(s){ return buildTimeline(s).total; }
+
+/* Cue sonori: tempo assoluto (s dall'inizio) + tipo */
+function buildCues(tl){
+  const cues = [];
+  tl.segs.forEach((g, i) => {
+    if (i > 0 || g.kind !== "prep") {
+      cues.push({ t: g.start, snd: g.kind === "rest" ? "rest" : "bell", vib: true });
+    }
+    if (settings.warn && g.kind === "work" && g.sec >= 20) cues.push({ t: g.end - 10, snd: "clap" });
+    if (settings.count && g.sec >= 6) for (let k = 3; k >= 1; k--) cues.push({ t: g.end - k, snd: "beep" });
+  });
+  cues.push({ t: tl.total, snd: "end", vib: true });
+  return cues.sort((a,b) => a.t - b.t);
+}
+
+/* =====================================================================
+   AUDIO: suoni sintetizzati (nessun file), resi una volta in AudioBuffer
+   ===================================================================== */
+const Audio_ = {
+  ctx: null, master: null, buffers: {}, urls: {}, els: {}, pending: [], ready: null,
+
+  setSession(){
+    const s = navigator.audioSession;   // Safari 16.4+/iOS 16.4+
+    if (!s) return;
+    try { s.type = settings.mode === "mix" ? "ambient" : settings.mode === "duck" ? "transient" : "transient-solo"; } catch {}
+  },
+
+  /* SINCRONO: va chiamato come prima cosa dentro il gesto utente (tap su Avvia) */
+  prime(){
+    this.setSession();
+    if (settings.mode === "mix") {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC({ latencyHint: "interactive" });
+        this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination);
+        this.ctx.addEventListener("statechange", () => { if (this.ctx.state === "running") Run.resync(); });
+      }
+      this.master.gain.value = settings.vol;
+      if (this.ctx.state !== "running") this.ctx.resume().catch(()=>{});
+    } else {
+      // un AudioContext attivo terrebbe occupata la sessione audio e la musica non ripartirebbe
+      if (this.ctx && this.ctx.state === "running") this.ctx.suspend().catch(()=>{});
+      for (const el of Object.values(this.els)) {          // sblocco iOS: play muto nel gesto
+        if (el._unlocked) continue;
+        el.muted = true;
+        el.play().then(() => { el.pause(); el.currentTime = 0; el.muted = false; el._unlocked = true; })
+                 .catch(() => { el.muted = false; });
+      }
+    }
+  },
+  async init(){ this.prime(); await this.ready; },
+
+  async renderAll(){
+    const SR = 44100;
+    const defs = {
+      bell:  [2.2, (c,o) => { [0, .3, .6].forEach(t => this.bell(c,o,t,780,1.6)); }],
+      rest:  [2.0, (c,o) => { this.bell(c,o,0,520,1.9); }],
+      end:   [3.0, (c,o) => { [0,.3,.6,.9,1.2].forEach(t => this.bell(c,o,t,780,1.6)); }],
+      clap:  [0.7, (c,o) => { [0, .22].forEach(t => this.clap(c,o,t)); }],
+      beep:  [0.2, (c,o) => { this.beep(c,o,0,1000,.12); }],
+    };
+    for (const [k,[dur,fn]] of Object.entries(defs)) {
+      const oc = new OfflineAudioContext(1, Math.ceil(SR*dur), SR);
+      const out = oc.createGain(); out.connect(oc.destination);
+      fn(oc, out);
+      const buf = await oc.startRendering();
+      normalize(buf, k === "beep" ? .7 : .95);
+      this.buffers[k] = buf;
+      this.urls[k] = URL.createObjectURL(toWav(buf));
+      const el = new Audio(this.urls[k]); el.preload = "auto"; el.playsInline = true; this.els[k] = el;
+    }
+  },
+  /* campana da ring: parziali inarmoniche con decadimento esponenziale */
+  bell(c, out, t, f, decay){
+    [[1,1],[2.01,.55],[2.76,.45],[5.43,.25],[8.9,.12]].forEach(([r,a]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = f*r;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t+.004);
+      g.gain.exponentialRampToValueAtTime(.0008, t + decay/(1+r*.35));
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+decay+.05);
+    });
+  },
+  /* battuta di legno: rumore filtrato passa-banda */
+  clap(c, out, t){
+    const n = Math.floor(c.sampleRate*.12), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 6);
+    const s = c.createBufferSource(); s.buffer = b;
+    const bp = c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value = 2200; bp.Q.value = 3;
+    const o = c.createOscillator(), og = c.createGain(); o.frequency.value = 1150;
+    og.gain.setValueAtTime(.8,t); og.gain.exponentialRampToValueAtTime(.001,t+.06);
+    s.connect(bp); bp.connect(out); o.connect(og); og.connect(out);
+    s.start(t); o.start(t); o.stop(t+.08);
+  },
+  beep(c, out, t, f, d){
+    const o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.5,t+.005);
+    g.gain.setValueAtTime(.5,t+d-.02); g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+d+.01);
+  },
+
+  /* --- modalità "Sovrapponi": programmazione sample-accurate sull'orologio audio --- */
+  clearPending(){
+    const now = this.ctx ? this.ctx.currentTime : 0;
+    this.pending = this.pending.filter(p => {
+      if (p.when > now + .005) { try { p.src.stop(); } catch {} return false; }
+      return p.when + 4 > now;   // tiene traccia (non ferma) quelli già in riproduzione
+    });
+  },
+  /* converte un istante performance.now() (ms) in tempo del contesto audio */
+  perfToCtx(perfMs){
+    const c = this.ctx;
+    if (c.getOutputTimestamp) {
+      const ts = c.getOutputTimestamp();
+      if (ts && ts.performanceTime > 0) return ts.contextTime + (perfMs - ts.performanceTime)/1000;
+    }
+    return c.currentTime + (perfMs - performance.now())/1000 - (c.outputLatency || c.baseLatency || 0);
+  },
+  scheduleAt(snd, perfMs){
+    const when = this.perfToCtx(perfMs);
+    if (when < this.ctx.currentTime - .03) return;
+    const src = this.ctx.createBufferSource(); src.buffer = this.buffers[snd];
+    src.connect(this.master); src.start(Math.max(when, this.ctx.currentTime));
+    this.pending.push({ src, when });
+  },
+
+  /* --- modalità "Abbassa"/"Interrompi": clip brevi su <audio> => il sistema
+         dà il focus audio temporaneo e poi lo restituisce alla musica --- */
+  playEl(snd){
+    const el = this.els[snd]; if (!el) return;
+    el.volume = settings.vol; try { el.currentTime = 0; } catch {}
+    el.play().catch(()=>{});
+  },
+  playNow(snd){
+    if (settings.mode === "mix") { this.scheduleAt(snd, performance.now() + 30); }
+    else this.playEl(snd);
+  }
+};
+function normalize(buf, peak){
+  const d = buf.getChannelData(0); let m = 0;
+  for (let i=0;i<d.length;i++) m = Math.max(m, Math.abs(d[i]));
+  if (m > 0) { const k = peak/m; for (let i=0;i<d.length;i++) d[i] *= k; }
+}
+function toWav(buf){
+  const d = buf.getChannelData(0), sr = buf.sampleRate, n = d.length;
+  const ab = new ArrayBuffer(44 + n*2), v = new DataView(ab);
+  const w = (o,s) => { for (let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  w(36,"data"); v.setUint32(40,n*2,true);
+  for (let i=0;i<n;i++) v.setInt16(44+i*2, Math.max(-1,Math.min(1,d[i]))*0x7fff, true);
+  return new Blob([ab], { type: "audio/wav" });
+}
+
+/* =====================================================================
+   WAKE LOCK
+   ===================================================================== */
+const Wake = {
+  lock: null,
+  async on(){ try { if ("wakeLock" in navigator && !this.lock) { this.lock = await navigator.wakeLock.request("screen");
+    this.lock.addEventListener("release", () => { this.lock = null; }); } } catch {} },
+  async off(){ try { await this.lock?.release(); } catch {} this.lock = null; }
+};
+
+/* =====================================================================
+   MOTORE DEL TIMER
+   Il tempo trascorso = performance.now() - t0 (mai sommato a step),
+   quindi nessuna deriva. La UI è solo una "vista" ridisegnata con rAF.
+   ===================================================================== */
+const Run = {
+  s: null, tl: null, cues: [], t0: 0, pausedAt: null, active: false,
+  segIdx: -1, lastShown: "", raf: 0, tick: 0, fired: 0, stopArmed: 0,
+
+  elapsed(){ return ((this.pausedAt ?? performance.now()) - this.t0) / 1000; },
+
+  async start(sess){
+    this.s = sess; this.tl = buildTimeline(sess);
+    if (!this.tl.segs.length) return;
+    this.cues = buildCues(this.tl);
+    Audio_.prime();                         // sincrono, dentro il gesto
+    if (settings.full) { try { document.documentElement.requestFullscreen?.({ navigationUI: "hide" })?.catch(()=>{}); } catch {} }
+    show("run");
+    await Audio_.ready;
+    Wake.on();
+    this.active = true; this.pausedAt = null; this.segIdx = -1; this.lastShown = "";
+    this.t0 = performance.now() + 150;     // piccolo margine per la programmazione audio
+    this.seekCues();
+    this.resync();
+    cancelAnimationFrame(this.raf); this.loop();
+    clearInterval(this.tick); this.tick = setInterval(() => this.onTick(), 100);
+  },
+
+  /* posiziona il puntatore dei cue al tempo corrente (per modalità <audio>) */
+  seekCues(){ const e = this.elapsed(); this.fired = this.cues.findIndex(c => c.t >= e - .05); if (this.fired < 0) this.fired = this.cues.length; },
+
+  /* riprogramma tutti i suoni futuri sull'orologio audio */
+  resync(){
+    if (!this.active || this.pausedAt != null || !Audio_.ctx) return;
+    if (settings.mode !== "mix") return;
+    Audio_.clearPending();
+    const e = this.elapsed();
+    for (const c of this.cues) if (c.t > e + .02) Audio_.scheduleAt(c.snd, this.t0 + c.t*1000);
+  },
+
+  onTick(){
+    if (!this.active || this.pausedAt != null) return;
+    const e = this.elapsed();
+    // cue: suoni (modalità <audio>) + vibrazione, con tolleranza per i ritardi del timer
+    while (this.fired < this.cues.length && this.cues[this.fired].t <= e + .06) {
+      const c = this.cues[this.fired++];
+      if (e - c.t > 1.5) continue;                            // troppo in ritardo: salta
+      if (settings.mode !== "mix") Audio_.playEl(c.snd);
+      if (c.vib && settings.vib && navigator.vibrate) navigator.vibrate([350,120,350]);
+    }
+    if (e >= this.tl.total) this.finish();
+    // risincronizza ogni ~20s per compensare la deriva tra i due orologi
+    if (settings.mode === "mix" && (performance.now() - (this._lastSync||0)) > 20000) { this._lastSync = performance.now(); this.resync(); }
+  },
+
+  loop(){
+    this.render();
+    if (this.active) this.raf = requestAnimationFrame(() => this.loop());
+  },
+
+  render(){
+    const e = Math.min(this.elapsed(), this.tl.total), segs = this.tl.segs;
+    let i = this.segIdx < 0 ? 0 : this.segIdx;
+    while (i < segs.length-1 && e >= segs[i].end) i++;
+    while (i > 0 && e < segs[i].start) i--;
+    const g = segs[i];
+    if (i !== this.segIdx) {
+      this.segIdx = i;
+      const R = $("#run");
+      R.style.setProperty("--c", g.color);
+      $("#lbl").textContent = g.name;
+      $("#rRound").textContent = g.round ? `${g.round}/${this.s.rounds}` : "";
+      const n = segs[i+1];
+      $("#next").textContent = n ? `${T("then")} ${n.name} ${fmt(n.sec)}` : T("last");
+    }
+    const rem = g.end - e;
+    const txt = fmt(Math.ceil(rem - 1e-6));
+    if (txt !== this.lastShown) {
+      this.lastShown = txt; const C = $("#clock"); C.textContent = txt; C.classList.toggle("long", txt.length > 4);
+      $("#rTotal").textContent = fmtLong(Math.ceil(this.tl.total - e - 1e-6));
+      $("#run").classList.toggle("warn", g.kind === "work" && rem <= 10 && g.sec >= 20 && this.pausedAt == null);
+    }
+    $("#bar i").style.width = ((e - g.start) / g.sec * 100).toFixed(2) + "%";
+  },
+
+  pause(){
+    if (!this.active) return;
+    if (this.pausedAt == null) {
+      this.pausedAt = performance.now();
+      Audio_.ctx && Audio_.clearPending();
+      $("#run").classList.add("paused"); $("#run").classList.remove("warn");
+      $("#lbl").textContent = T("paused");
+      setPauseIcon(true);
+    } else {
+      this.t0 += performance.now() - this.pausedAt; this.pausedAt = null;
+      $("#run").classList.remove("paused"); this.segIdx = -1; this.lastShown = "";
+      setPauseIcon(false);
+      this.seekCues(); this.resync();
+    }
+  },
+
+  jump(dir){
+    if (!this.active) return;
+    const e = this.elapsed(), segs = this.tl.segs; let i = this.segIdx;
+    if (dir < 0 && e - segs[i].start > 2) { /* torna all'inizio del blocco corrente */ }
+    else i = Math.max(0, Math.min(segs.length - 1, i + dir));
+    if (dir > 0 && this.segIdx === segs.length - 1) { this.finish(); return; }
+    const target = segs[i].start;
+    const now = this.pausedAt ?? performance.now();
+    this.t0 = now - target*1000 + (this.pausedAt == null ? 120 : 0);
+    this.segIdx = -1; this.lastShown = "";
+    this.seekCues(); this.resync();
+    if (this.pausedAt == null) Audio_.playNow(segs[i].kind === "rest" ? "rest" : "bell");
+  },
+
+  finish(){
+    this.active = false; clearInterval(this.tick); cancelAnimationFrame(this.raf);
+    const R = $("#run"); R.classList.remove("warn","paused"); R.style.setProperty("--c", DONE_COLOR);
+    $("#lbl").textContent = T("end"); $("#clock").textContent = fmt(this.tl.total); $("#clock").classList.toggle("long", fmt(this.tl.total).length > 4);
+    $("#next").textContent = T("tapBack"); $("#rTotal").textContent = "00:00"; $("#bar i").style.width = "100%";
+    this.done = true;
+  },
+
+  stop(){
+    this.active = false; this.done = false; clearInterval(this.tick); cancelAnimationFrame(this.raf);
+    if (Audio_.ctx) { Audio_.clearPending(); }
+    Wake.off(); setPauseIcon(false);
+    $("#run").classList.remove("warn","paused");
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+    show("list");
+  }
+};
+function setPauseIcon(paused){
+  $("#icPause").innerHTML = paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+}
+
+/* =====================================================================
+   UI: navigazione, lista, editor, impostazioni
+   ===================================================================== */
+function show(id){ for (const x of ["list","edit","settings","run"]) $("#"+x).classList.toggle("hidden", x !== id); window.scrollTo(0,0); }
+
+function renderList(){
+  const c = $("#cards"); c.innerHTML = "";
+  if (!sessions.length) c.innerHTML = `<div class="empty">${T("empty")}</div>`;
+  sessions.forEach(s => {
+    const total = sessionTotal(s), per = s.blocks.reduce((a,b)=>a+b.sec,0) || 1;
+    const el = document.createElement("div"); el.className = "card";
+    el.innerHTML = `<div class="info"><div class="name"></div>
+      <div class="meta">${s.rounds} ${T("roundsN")} · ${fmtLong(total)}</div>
+      <div class="strip">${s.blocks.map(b => `<i style="flex:${b.sec/per};background:${b.color}"></i>`).join("")}</div></div>
+      <button class="play" aria-label="${T("start")}"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4v16l14-8z"/></svg></button>`;
+    el.querySelector(".name").textContent = s.name || T("untitled");
+    el.querySelector(".info").onclick = () => openEditor(s.id);
+    el.querySelector(".play").onclick = () => Run.start(s);
+    c.appendChild(el);
+  });
+}
+
+let draft = null;
+function openEditor(id){
+  const s = id ? sessions.find(x => x.id === id) : null;
+  draft = s ? JSON.parse(JSON.stringify(s)) : { id: uid(), name: "", rounds: 3, prep: 10, skipLastRest: true,
+    blocks: [{ name:T("work"), sec:120, kind:"work", color:WORK_COLORS[0] }, { name:T("rest"), sec:60, kind:"rest", color:REST_COLORS[0] }] };
+  $("#editTitle").textContent = s ? T("edit") : T("newT");
+  $("#bDelete").style.visibility = s ? "visible" : "hidden";
+  $("#eName").value = draft.name; $("#eSkip").checked = draft.skipLastRest;
+  renderEditor(); show("edit");
+}
+function renderEditor(){
+  $("#eRounds").textContent = draft.rounds;
+  $("#ePrep").textContent = draft.prep + "s";
+  const wrap = $("#blocks"); wrap.innerHTML = "";
+  draft.blocks.forEach((b, i) => {
+    const el = document.createElement("div"); el.className = "block"; el.style.setProperty("--c", b.color);
+    const pal = b.kind === "rest" ? REST_COLORS : WORK_COLORS;
+    el.innerHTML = `<div class="top"><input class="name" maxlength="20"><input class="dur" inputmode="numeric"></div>
+      <div class="bottom"><div class="kind"><button data-k="work">${T("work")}</button><button data-k="rest">${T("rest")}</button></div>
+      ${pal.map(c => `<button class="sw${c===b.color?" on":""}" data-c="${c}" style="background:${c}"></button>`).join("")}
+      <span class="sp"></span>
+      <button class="mini" data-a="up" aria-label="Up">↑</button><button class="mini" data-a="down" aria-label="Down">↓</button>
+      <button class="mini" data-a="dup" aria-label="Duplicate">⧉</button><button class="mini" data-a="del" aria-label="Delete">✕</button></div>`;
+    const nm = el.querySelector(".name"), du = el.querySelector(".dur");
+    nm.value = b.name; du.value = fmt(b.sec);
+    nm.oninput = () => { b.name = nm.value; };
+    du.onchange = () => { const v = parseDur(du.value); if (v != null && v > 0) b.sec = Math.min(v, 5999); du.value = fmt(b.sec); renderTotal(); };
+    du.onfocus = () => du.select();
+    el.querySelectorAll(".kind button").forEach(k => {
+      k.classList.toggle("on", k.dataset.k === b.kind);
+      k.onclick = () => { if (b.kind === k.dataset.k) return; b.kind = k.dataset.k;
+        b.color = (b.kind === "rest" ? REST_COLORS : WORK_COLORS)[0];
+        if (/^(lavoro|riposo|work|rest)$/i.test(b.name)) b.name = T(b.kind);
+        renderEditor(); };
+    });
+    el.querySelectorAll(".sw").forEach(w => w.onclick = () => { b.color = w.dataset.c; renderEditor(); });
+    el.querySelectorAll(".mini").forEach(m => m.onclick = () => {
+      const a = m.dataset.a, B = draft.blocks;
+      if (a === "up" && i > 0) [B[i-1], B[i]] = [B[i], B[i-1]];
+      if (a === "down" && i < B.length-1) [B[i+1], B[i]] = [B[i], B[i+1]];
+      if (a === "dup") B.splice(i+1, 0, JSON.parse(JSON.stringify(b)));
+      if (a === "del" && B.length > 1) B.splice(i, 1);
+      renderEditor();
+    });
+    wrap.appendChild(el);
+  });
+  renderTotal();
+}
+function renderTotal(){
+  draft.skipLastRest = $("#eSkip").checked;
+  const per = draft.blocks.reduce((a,b)=>a+b.sec,0);
+  $("#eTotal").innerHTML = T("per")(fmt(per), draft.rounds, fmtLong(sessionTotal(draft)));
+}
+function commitDraft(){
+  draft.name = $("#eName").value.trim() || T("session");
+  draft.skipLastRest = $("#eSkip").checked;
+  const i = sessions.findIndex(s => s.id === draft.id);
+  if (i >= 0) sessions[i] = draft; else sessions.unshift(draft);
+  persist(); renderList(); return draft;
+}
+
+document.addEventListener("click", e => {
+  const st = e.target.closest("[data-step]"); if (!st) return;
+  const [k, d] = st.dataset.step.split(":"); const dv = +d;
+  if (k === "rounds") draft.rounds = Math.max(1, Math.min(99, draft.rounds + dv));
+  if (k === "prep") draft.prep = Math.max(0, Math.min(60, draft.prep + dv));
+  renderEditor();
+});
+$("#eSkip").onchange = renderTotal;
+$("#bNew").onclick = () => openEditor(null);
+$("#bBack").onclick = () => show("list");
+$("#bSave").onclick = () => { commitDraft(); show("list"); };
+$("#bSaveStart").onclick = () => { const s = commitDraft(); Run.start(s); };
+$("#bDelete").onclick = () => { if (armed($("#bDelete"), T("delAgain"))) { sessions = sessions.filter(s => s.id !== draft.id); persist(); renderList(); show("list"); } };
+$("#bAddWork").onclick = () => { draft.blocks.push({ name:T("work"), sec:60, kind:"work", color:WORK_COLORS[0] }); renderEditor(); };
+$("#bAddRest").onclick = () => { draft.blocks.push({ name:T("rest"), sec:30, kind:"rest", color:REST_COLORS[0] }); renderEditor(); };
+$("#bShare").onclick = async () => {
+  const d = Object.assign({}, draft, { name: $("#eName").value.trim() || T("session") }); delete d.id;
+  const url = location.href.split("#")[0] + "#s=" + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  try { if (navigator.share) await navigator.share({ title: d.name, url }); else { await navigator.clipboard.writeText(url); toast(T("copied")); } }
+  catch { try { await navigator.clipboard.writeText(url); toast(T("copied")); } catch { toast(T("copyFail")); } }
+};
+
+/* export / import JSON */
+$("#bExport").onclick = async () => {
+  const json = JSON.stringify(sessions, null, 2);
+  try { const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    a.download = "boxetimer-sessioni.json"; a.click(); } catch {}
+  try { await navigator.clipboard.writeText(json); toast(T("exported")); } catch { toast(T("downloaded")); }
+};
+$("#bImport").onclick = () => $("#fileIn").click();
+$("#fileIn").onchange = async e => {
+  try { const arr = JSON.parse(await e.target.files[0].text()); const list = Array.isArray(arr) ? arr : [arr];
+    list.filter(validSession).forEach(s => { s.id = uid(); sessions.push(s); }); persist(); renderList(); toast(T("imported")); }
+  catch { toast(T("badFile")); }
+  e.target.value = "";
+};
+function validSession(s){ return s && Array.isArray(s.blocks) && s.blocks.length && s.blocks.every(b => b.sec > 0) && s.rounds >= 1; }
+/* import da link condiviso */
+(function(){
+  const m = location.hash.match(/#s=(.+)/); if (!m) return;
+  try { const s = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    if (validSession(s)) { s.id = uid(); sessions.unshift(s); persist(); setTimeout(() => toast(T("importedOne")(s.name)), 300); } } catch {}
+  history.replaceState(null, "", location.pathname + location.search);
+})();
+
+/* impostazioni */
+
+function renderSettings(){
+  $("#sMode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === settings.mode));
+  $("#modeNote").textContent = T("modes")[settings.mode];
+  $("#sLang").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === LANG));
+  $("#sVol").value = settings.vol;
+  $("#sWarn").checked = settings.warn; $("#sCount").checked = settings.count;
+  $("#sVib").checked = settings.vib; $("#sFull").checked = settings.full;
+}
+$("#sLang").onclick = e => { const b = e.target.closest("button"); if (!b) return; LANG = settings.lang = b.dataset.v; persistSettings(); applyLang(); renderSettings(); renderList(); };
+$("#bSettings").onclick = () => { renderSettings(); show("settings"); };
+$("#bBack2").onclick = () => show("list");
+$("#sMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; settings.mode = b.dataset.v; persistSettings(); Audio_.prime(); renderSettings(); };
+$("#sVol").oninput = e => { settings.vol = +e.target.value; persistSettings(); if (Audio_.master) Audio_.master.gain.value = settings.vol; };
+for (const [id,k] of [["#sWarn","warn"],["#sCount","count"],["#sVib","vib"],["#sFull","full"]])
+  $(id).onchange = e => { settings[k] = e.target.checked; persistSettings(); };
+$("#bTest").onclick = async () => {
+  Audio_.prime(); await Audio_.ready;
+  const seq = [["beep",0],["beep",1],["beep",2],["bell",3],["clap",6],["rest",8]];
+  const base = performance.now() + 100;
+  seq.forEach(([s,t]) => settings.mode === "mix" ? Audio_.scheduleAt(s, base + t*1000) : setTimeout(() => Audio_.playEl(s), 100 + t*1000));
+};
+
+/* controlli durante la corsa */
+const R = $("#run");
+R.addEventListener("click", e => {
+  if (e.target.closest(".ctl")) return;
+  if (Run.done) { Run.stop(); return; }
+  Run.pause();                                    // tocco ovunque = pausa/riprendi
+});
+$("#bPause").onclick = () => { if (Run.done) Run.stop(); else Run.pause(); };
+$("#bNext").onclick = () => Run.jump(1);
+$("#bPrev").onclick = () => Run.jump(-1);
+$("#bStop").onclick = () => {
+  const b = $("#bStop"), h = $("#hint");
+  if (Run.done || Date.now() - Run.stopArmed < 2500) { b.classList.remove("arm"); h.classList.remove("on"); Run.stop(); return; }
+  Run.stopArmed = Date.now(); b.classList.add("arm"); h.textContent = T("stopAgain"); h.classList.add("on");
+  setTimeout(() => { b.classList.remove("arm"); h.classList.remove("on"); }, 2500);
+};
+
+/* ritorno in primo piano: riacquisisce wake lock e risincronizza i suoni */
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && Run.active) {
+    await Wake.on();
+    if (settings.mode === "mix" && Audio_.ctx && Audio_.ctx.state !== "running") { try { await Audio_.ctx.resume(); } catch {} }
+    Run.seekCues(); Run.resync(); Run.segIdx = -1; Run.lastShown = "";
+  }
+});
+
+Audio_.ready = Audio_.renderAll();
+applyLang();
+renderList();
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("../sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
